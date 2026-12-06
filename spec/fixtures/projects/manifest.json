@@ -46,5 +46,47 @@
     "repository": "meleneth/dross-engine",
     "path": "CMakeLists.txt",
     "blob_sha": "f48be8506d5e113c043b7931a3db3a44d555cea9"
+  },
+  {
+    "fixture": "spec/fixtures/projects/fairlanes/cmake/CPM.cmake",
+    "repository": "meleneth/fairlanes",
+    "path": "cmake/CPM.cmake",
+    "blob_sha": "84748734ce15b1fabd686c422d779d0862710d58"
+  },
+  {
+    "fixture": "spec/fixtures/projects/fairlanes/cmake/check_composition_root.cmake",
+    "repository": "meleneth/fairlanes",
+    "path": "cmake/check_composition_root.cmake",
+    "blob_sha": "fb42632507d4fea12f1db65b9e7682821fa36b8d"
+  },
+  {
+    "fixture": "spec/fixtures/projects/fairlanes/cmake/fairlanes_animation.cmake",
+    "repository": "meleneth/fairlanes",
+    "path": "cmake/fairlanes_animation.cmake",
+    "blob_sha": "21268e06fc3358eaa80b0d81a1997a6fd9376184"
+  },
+  {
+    "fixture": "spec/fixtures/projects/manyfold/cmake/ManyfoldAssets.cmake",
+    "repository": "meleneth/manyfold",
+    "path": "cmake/ManyfoldAssets.cmake",
+    "blob_sha": "c3fce145840cb5366a81942e710bc93ada711691"
+  },
+  {
+    "fixture": "spec/fixtures/projects/manyfold/cmake/ManyfoldCook.cmake",
+    "repository": "meleneth/manyfold",
+    "path": "cmake/ManyfoldCook.cmake",
+    "blob_sha": "df95768f8739b42832f2311bfe531df1c7e5b3e0"
+  },
+  {
+    "fixture": "spec/fixtures/projects/manyfold/cmake/ManyfoldEmbed.cmake",
+    "repository": "meleneth/manyfold",
+    "path": "cmake/ManyfoldEmbed.cmake",
+    "blob_sha": "84666843a01a6b2d04cc58f4445ce9b2129d1d48"
+  },
+  {
+    "fixture": "spec/fixtures/projects/manyfold/examples/acceptance/CMakeLists.txt",
+    "repository": "meleneth/manyfold",
+    "path": "examples/acceptance/CMakeLists.txt",
+    "blob_sha": "246101cf9114ec2794a65931ef0d8becff1cd161"
   }
 ]
