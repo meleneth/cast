@@ -1,5 +1,26 @@
 # CMake::AST (Cast)
 
-Ruby library for lossless CMake syntax parsing, construction and structural transformation. CMake remains the evaluator; Cast does not interpret build scripts.
+Ruby library for lossless CMake syntax parsing, construction and structural transformation. CMake remains the evaluator.
 
-Development is test-driven; GitLab CI only. Initial implementation supports syntax-level command and argument nodes, preserving source bytes. Semantic target analysis is a later layer.
+## Development
+
+Ruby 3.2+, Bundler. Run `bundle install` and `bundle exec rake`. GitLab CI only. A Debian-based Dockerfile is available.
+
+```ruby
+require "cmake/ast"
+document = CMake::AST.parse_file("CMakeLists.txt")
+document.commands(:add_library)
+document.to_source
+
+generated = CMake::AST::Document.new
+generated.append_command(:project, "example", "LANGUAGES", "CXX")
+generated.write("CMakeLists.txt")
+```
+
+CLI: `cmake-ast check FILE` or `cmake-ast roundtrip FILE`.
+
+## Initial scope
+
+The first parser is a dependency-free Ruby scanner, not a complete CMake grammar. It preserves whitespace, line/bracket comments, bracket/quoted/unquoted arguments and nested parentheses within commands. Control-flow commands are currently flat; block matching, legacy embedded quotes, full lexical validation, semantic graph analysis, structural edits and CMake File API verification are follow-up work. Construction accepts raw argument spellings, not arbitrary escaped values. Offsets refer to original source bytes; constructed nodes have synthetic-document offsets. No evaluation of variables or generator expressions is attempted.
+
+The Tree-sitter integration remains an evaluation task; no dependency on an unverified grammar binding is introduced.

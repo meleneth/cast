@@ -1,0 +1,16 @@
+#!/usr/bin/env ruby
+require "cmake/ast"
+if ARGV.length != 2 || !%w[check roundtrip].include?(ARGV.first)
+  warn "usage: cmake-ast check|roundtrip FILE"
+  exit 2
+end
+begin
+  document = CMake::AST.parse_file(ARGV.last)
+  if ARGV.first == "roundtrip"
+    STDOUT.binmode
+    STDOUT.write(document.to_source)
+  end
+rescue CMake::AST::ParseError, SystemCallError => error
+  warn error.message
+  exit 1
+end

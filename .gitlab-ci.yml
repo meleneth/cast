@@ -1,0 +1,8 @@
+image: ruby:3.3-bookworm
+stages: [test]
+spec:
+  stage: test
+  script:
+    - bundle install
+    - bundle exec rake
+    - gem build cmake-ast.gemspec
