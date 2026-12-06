@@ -88,5 +88,47 @@
     "repository": "meleneth/manyfold",
     "path": "examples/acceptance/CMakeLists.txt",
     "blob_sha": "246101cf9114ec2794a65931ef0d8becff1cd161"
+  },
+  {
+    "fixture": "spec/fixtures/projects/manyfold/examples/atlas/CMakeLists.txt",
+    "repository": "meleneth/manyfold",
+    "path": "examples/atlas/CMakeLists.txt",
+    "blob_sha": "db6a0413c674684ae8088b237a60e0bda8988814"
+  },
+  {
+    "fixture": "spec/fixtures/projects/manyfold/examples/bundle/CMakeLists.txt",
+    "repository": "meleneth/manyfold",
+    "path": "examples/bundle/CMakeLists.txt",
+    "blob_sha": "776cbb85fa728b84d8233bdedd78252f8e606a8d"
+  },
+  {
+    "fixture": "spec/fixtures/projects/manyfold/examples/minimal/CMakeLists.txt",
+    "repository": "meleneth/manyfold",
+    "path": "examples/minimal/CMakeLists.txt",
+    "blob_sha": "a737ca6d772c587ca31e8059885da20903fd2101"
+  },
+  {
+    "fixture": "spec/fixtures/projects/manyfold/tests/embed/CMakeLists.txt",
+    "repository": "meleneth/manyfold",
+    "path": "tests/embed/CMakeLists.txt",
+    "blob_sha": "b6f1e7b0b3205ca4d25c6f073147c1f4c1ce4107"
+  },
+  {
+    "fixture": "spec/fixtures/projects/manyfold/tools/animation_compiler/CMakeLists.txt",
+    "repository": "meleneth/manyfold",
+    "path": "tools/animation_compiler/CMakeLists.txt",
+    "blob_sha": "c991bd01bab61ac1e7d32ba269d6141cdd4b669a"
+  },
+  {
+    "fixture": "spec/fixtures/projects/marlinspike/cmake/MarlinspikeComponents.cmake",
+    "repository": "meleneth/marlinspike",
+    "path": "cmake/MarlinspikeComponents.cmake",
+    "blob_sha": "7519af252e3da58bbfa384b9b688d5ce8b101b99"
+  },
+  {
+    "fixture": "spec/fixtures/projects/vectorburn/cmake/CompilerWarnings.cmake",
+    "repository": "meleneth/vectorburn",
+    "path": "cmake/CompilerWarnings.cmake",
+    "blob_sha": "48f997129c29f86d236dfca1d5a5ef58cc93645b"
   }
 ]
