@@ -2,6 +2,7 @@ module CMake
   module AST
     class Document
       include Editing
+      include ArgumentEditing
       attr_reader :nodes
 
       def initialize(nodes = [], template: false)
@@ -45,14 +46,14 @@ module CMake
 
       # Raw argument spellings are explicitly syntax, not evaluated values.
       def append_command(name, *raw_arguments)
-        spelling = "#{name}(#{raw_arguments.join(' ')})"
+        spelling = "#{name}(#{raw_arguments.map { |arg| arg.is_a?(Argument) ? arg.to_source : arg }.join(' ')})"
         parsed = Parser.new(spelling).parse
         if Structure.control_command?(name.to_s)
           raise ArgumentError, "use append_block for structured control flow"
         end
         unless parsed.length == 1 && parsed.first.is_a?(Command) &&
                parsed.first.name == name.to_s &&
-               parsed.first.arguments.map(&:raw) == raw_arguments.map(&:b)
+               parsed.first.arguments.map(&:raw) == raw_arguments.map { |arg| arg.is_a?(Argument) ? arg.to_source.b : arg.b }
           raise ArgumentError, "expected a command and individual raw argument spellings"
         end
         separator = nodes.empty? || to_source.end_with?("\n") ? [] : [Token.new(:space, "\n")]

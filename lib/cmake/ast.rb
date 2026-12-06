@@ -2,6 +2,7 @@ require_relative "ast/version"
 require_relative "ast/syntax"
 require_relative "ast/parser"
 require_relative "ast/editing"
+require_relative "ast/arguments"
 require_relative "ast/document"
 require_relative "ast/structure"
 
