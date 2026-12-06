@@ -1,0 +1,50 @@
+[
+  {
+    "fixture": "spec/fixtures/projects/fairlanes/CMakeLists.txt",
+    "repository": "meleneth/fairlanes",
+    "path": "CMakeLists.txt",
+    "blob_sha": "b94e36ae6100038372efa9beac2c6e4eb16af835"
+  },
+  {
+    "fixture": "spec/fixtures/projects/manyfold/CMakeLists.txt",
+    "repository": "meleneth/manyfold",
+    "path": "CMakeLists.txt",
+    "blob_sha": "9ff0e5a048b1cd1f1dc0acfa735200065af3eedf"
+  },
+  {
+    "fixture": "spec/fixtures/projects/marlinspike/CMakeLists.txt",
+    "repository": "meleneth/marlinspike",
+    "path": "CMakeLists.txt",
+    "blob_sha": "a38bf10aaefdb3b075c9fda4542eebd932558ebf"
+  },
+  {
+    "fixture": "spec/fixtures/projects/vectorburn/CMakeLists.txt",
+    "repository": "meleneth/vectorburn",
+    "path": "CMakeLists.txt",
+    "blob_sha": "62fd7f7f09043dcbc94535b8ec22d41d7058dbd2"
+  },
+  {
+    "fixture": "spec/fixtures/projects/teenyverse/CMakeLists.txt",
+    "repository": "meleneth/teenyverse",
+    "path": "CMakeLists.txt",
+    "blob_sha": "18fea7fc6e26bfde9b55e547b0360865cfcf5b01"
+  },
+  {
+    "fixture": "spec/fixtures/projects/retroui-marlinspike/CMakeLists.txt",
+    "repository": "meleneth/retroui-marlinspike",
+    "path": "CMakeLists.txt",
+    "blob_sha": "57e724d4fcb03571338ae48c76d116d6e327fc41"
+  },
+  {
+    "fixture": "spec/fixtures/projects/faultline/CMakeLists.txt",
+    "repository": "meleneth/faultline",
+    "path": "CMakeLists.txt",
+    "blob_sha": "ac87f52deb3889afb00cbc29daf5694cfa3be5f0"
+  },
+  {
+    "fixture": "spec/fixtures/projects/dross-engine/CMakeLists.txt",
+    "repository": "meleneth/dross-engine",
+    "path": "CMakeLists.txt",
+    "blob_sha": "f48be8506d5e113c043b7931a3db3a44d555cea9"
+  }
+]
