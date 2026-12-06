@@ -80,7 +80,8 @@ module CMake
 
       def argument
         start = @scan.pos
-        return item if (item = bracket(:bracket))
+        item = bracket(:bracket)
+        return item if item
         if @scan.peek(1) == '"'
           @scan.get_byte
           until @scan.eos?
