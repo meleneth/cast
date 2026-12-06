@@ -42,3 +42,5 @@ Use `Argument.word`, `Argument.literal` and `Argument.expression` to distinguish
 ## Configured build graph
 
 `CMake::AST::FileAPI.request(build_dir)` writes the stateless codemodel-v2 query. Configure the project explicitly using CMake, then call `FileAPI.read(build_dir)`. Select a configuration explicitly for multi-config builds. The graph exposes targets, source/artifact paths and dependency IDs. `Verification::Expectations.new.target("app", type: "EXECUTABLE", sources: ["main.cpp"], dependencies: ["core"]).verify(graph).verify!` checks required facts (subset checks, exact path spellings). No CMake invocation occurs inside the library. Reading a reply does not prove it is fresh; callers must ensure configuration succeeded. The integration spec requires CMake and a C++ compiler.
+
+Development and CI intentionally track the official `ruby:latest` image (current stable Ruby on its default Debian base). Generated Debian build environments track `debian:latest`. These floating tags favor current toolchains over image reproducibility; pull fresh images when building.

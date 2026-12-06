@@ -1,4 +1,4 @@
-image: ruby:4.0.10-trixie
+image: ruby:latest
 stages: [test]
 spec:
   stage: test

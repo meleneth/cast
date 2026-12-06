@@ -1,4 +1,4 @@
-FROM ruby:4.0.10-trixie
+FROM ruby:latest
 RUN apt-get update && apt-get install -y --no-install-recommends cmake g++ && rm -rf /var/lib/apt/lists/*
 WORKDIR /workspace
 COPY . .
