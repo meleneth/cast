@@ -1,13 +1,14 @@
 require_relative "ast/version"
 require_relative "ast/syntax"
 require_relative "ast/parser"
+require_relative "ast/editing"
 require_relative "ast/document"
 require_relative "ast/structure"
 
 module CMake
   module AST
     def self.parse(source, template: false)
-      Document.new(Structure.new(Parser.new(source, template: template).parse).build)
+      Document.new(Structure.new(Parser.new(source, template: template).parse).build, template: template)
     end
 
     def self.parse_file(path, template: File.extname(path) == ".in")

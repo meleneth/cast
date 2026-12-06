@@ -1,9 +1,11 @@
 module CMake
   module AST
     class Document
+      include Editing
       attr_reader :nodes
 
-      def initialize(nodes = [])
+      def initialize(nodes = [], template: false)
+        @template = template
         @nodes = nodes.dup.freeze
       end
 
