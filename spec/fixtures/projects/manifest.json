@@ -130,5 +130,47 @@
     "repository": "meleneth/vectorburn",
     "path": "cmake/CompilerWarnings.cmake",
     "blob_sha": "48f997129c29f86d236dfca1d5a5ef58cc93645b"
+  },
+  {
+    "fixture": "spec/fixtures/projects/dross-engine/cmake/Dependencies.cmake",
+    "repository": "meleneth/dross-engine",
+    "path": "cmake/Dependencies.cmake",
+    "blob_sha": "b65bc3ec637056fd7d485f7d6d6b47401dcff6d4"
+  },
+  {
+    "fixture": "spec/fixtures/projects/dross-engine/cmake/DrossCompilerWarnings.cmake",
+    "repository": "meleneth/dross-engine",
+    "path": "cmake/DrossCompilerWarnings.cmake",
+    "blob_sha": "2255aae9153de87f18127fdd63f4b43fa4f129c3"
+  },
+  {
+    "fixture": "spec/fixtures/projects/dross-engine/cmake/DrossSanitizers.cmake",
+    "repository": "meleneth/dross-engine",
+    "path": "cmake/DrossSanitizers.cmake",
+    "blob_sha": "3d47d34e9c5294e3e7a9f1a18299388f92c28c33"
+  },
+  {
+    "fixture": "spec/fixtures/projects/dross-engine/cmake/DrossStaticAnalysis.cmake",
+    "repository": "meleneth/dross-engine",
+    "path": "cmake/DrossStaticAnalysis.cmake",
+    "blob_sha": "f45a64ef5d21b9929414fa91f01f5bcf42ddd48c"
+  },
+  {
+    "fixture": "spec/fixtures/projects/dross-engine/cmake/RunClangFormat.cmake",
+    "repository": "meleneth/dross-engine",
+    "path": "cmake/RunClangFormat.cmake",
+    "blob_sha": "fdb3571911c2005cf938d6a656dd246c001f9cc5"
+  },
+  {
+    "fixture": "spec/fixtures/projects/dross-engine/cmake/RunClangTidy.cmake",
+    "repository": "meleneth/dross-engine",
+    "path": "cmake/RunClangTidy.cmake",
+    "blob_sha": "d91f54f9fc0d90f64df30dab68614b5077d97a42"
+  },
+  {
+    "fixture": "spec/fixtures/projects/vectorburn/cmake/CPM.cmake",
+    "repository": "meleneth/vectorburn",
+    "path": "cmake/CPM.cmake",
+    "blob_sha": "46570564f086ab0f40dbb05e8770e547a817d79d"
   }
 ]
