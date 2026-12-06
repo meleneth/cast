@@ -3,6 +3,7 @@ module CMake
     class Document
       include Editing
       include ArgumentEditing
+      include Targets
       attr_reader :nodes
 
       def initialize(nodes = [], template: false)
