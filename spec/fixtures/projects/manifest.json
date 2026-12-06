@@ -172,5 +172,33 @@
     "repository": "meleneth/vectorburn",
     "path": "cmake/CPM.cmake",
     "blob_sha": "46570564f086ab0f40dbb05e8770e547a817d79d"
+  },
+  {
+    "fixture": "spec/fixtures/projects/manyfold/cmake/ManyfoldConfig.cmake.in",
+    "repository": "meleneth/manyfold",
+    "path": "cmake/ManyfoldConfig.cmake.in",
+    "blob_sha": "2fccc3a4ea258369981b20c9a0d69fdecff8fd4a",
+    "category": "template"
+  },
+  {
+    "fixture": "spec/fixtures/projects/marlinspike/cmake/marlinspikeConfig.cmake.in",
+    "repository": "meleneth/marlinspike",
+    "path": "cmake/marlinspikeConfig.cmake.in",
+    "blob_sha": "5a106a5c9c24cd94ff9c453b94b971c164c70b61",
+    "category": "template"
+  },
+  {
+    "fixture": "spec/fixtures/projects/marlinspike/marlinspike_cli/templates/CMakeLists.txt",
+    "repository": "meleneth/marlinspike",
+    "path": "marlinspike_cli/templates/CMakeLists.txt",
+    "blob_sha": "7f0da59529746425c1af44e7be9fbdb8f35434f7",
+    "category": "project"
+  },
+  {
+    "fixture": "spec/fixtures/projects/dross-engine/cmake/CPM.cmake",
+    "repository": "meleneth/dross-engine",
+    "path": "cmake/CPM.cmake",
+    "blob_sha": "eea29211892eba39db139ca0e43fb6ca764c129e",
+    "category": "third-party"
   }
 ]
