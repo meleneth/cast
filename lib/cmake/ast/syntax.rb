@@ -24,9 +24,10 @@ module CMake
     end
 
     class Command
-      attr_reader :name, :prefix, :body, :suffix
+      attr_reader :name, :prefix, :body, :suffix, :offset
 
-      def initialize(name:, prefix:, body:, suffix:)
+      def initialize(name:, prefix:, body:, suffix:, offset: nil)
+        @offset = offset
         @name = name.dup.freeze
         @prefix = prefix.b.dup.freeze
         @body = body.dup.freeze

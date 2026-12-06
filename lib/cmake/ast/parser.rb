@@ -67,7 +67,7 @@ module CMake
           if (item = trivia)
             body << item
           elsif @scan.peek(1) == ")" && depth.zero?
-            return Command.new(name: name, prefix: prefix, body: body, suffix: @scan.get_byte)
+            return Command.new(name: name, prefix: prefix, body: body, suffix: @scan.get_byte, offset: start)
           elsif (raw = @scan.scan(/[()]/))
             depth += raw == "(" ? 1 : -1
             body << token(:parenthesis, raw, @scan.pos - 1)
