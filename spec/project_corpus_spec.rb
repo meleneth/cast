@@ -16,7 +16,7 @@ RSpec.describe "Real-world CMake corpus" do
     it "round trips #{entry.fetch('repository')}/#{entry.fetch('path')} byte for byte" do
       source = File.binread(File.join(root, entry.fetch("fixture")))
       expect(Digest::SHA1.hexdigest("blob #{source.bytesize}\0".b + source)).to eq(entry.fetch("blob_sha"))
-      document = CMake::AST.parse(source)
+      document = CMake::AST.parse(source, template: entry.fetch("category", "project") == "template")
       expect(document.commands).not_to be_empty
       expect(document.to_source).to eq(source)
     end

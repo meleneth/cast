@@ -24,3 +24,7 @@ CLI: `cmake-ast check FILE` or `cmake-ast roundtrip FILE`.
 The first parser is a dependency-free Ruby scanner, not a complete CMake grammar. It preserves whitespace, line/bracket comments, bracket/quoted/unquoted arguments and nested parentheses within commands. Control-flow commands are currently flat; block matching, legacy embedded quotes, full lexical validation, semantic graph analysis, structural edits and CMake File API verification are follow-up work. Construction accepts raw argument spellings, not arbitrary escaped values. Offsets refer to original source bytes; constructed nodes have synthetic-document offsets. No evaluation of variables or generator expressions is attempted.
 
 The Tree-sitter integration remains an evaluation task; no dependency on an unverified grammar binding is introduced.
+
+## Regression corpus
+
+33 files across eight projects, including nested builds, package templates and the vendored MIT-licensed CPM module (license retained in source). Package templates use explicit `template: true` parsing, automatically selected by `parse_file` for `.in` files. Standalone substitution placeholders are preserved as syntax tokens, never expanded. Fixtures are checked against original Git blob IDs.

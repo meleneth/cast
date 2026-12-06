@@ -4,14 +4,15 @@ module CMake
   module AST
     # Initial syntax subset. Does not evaluate variables or generator expressions.
     class Parser
-      def initialize(source)
+      def initialize(source, template: false)
+        @template = template
         @scan = StringScanner.new(source.b)
       end
 
       def parse
         nodes = []
         until @scan.eos?
-          nodes << (trivia || command)
+          nodes << (trivia || placeholder || command)
         end
         nodes
       end
@@ -44,6 +45,13 @@ module CMake
         elsif @scan.peek(1) == "#"
           bracket(:comment) || token(:comment, @scan.scan(/#[^\r\n]*/), start)
         end
+      end
+
+      def placeholder
+        return unless @template
+        start = @scan.pos
+        raw = @scan.scan(/@[A-Za-z_][A-Za-z_0-9]*@/)
+        token(:placeholder, raw, start) if raw
       end
 
       def command
