@@ -5,6 +5,7 @@ require_relative "ast/editing"
 require_relative "ast/arguments"
 require_relative "ast/targets"
 require_relative "ast/file_api"
+require_relative "ast/verification"
 require_relative "ast/document"
 require_relative "ast/structure"
 
