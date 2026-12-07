@@ -19,6 +19,15 @@ generated.write("CMakeLists.txt")
 
 CLI: `cmake-ast check FILE` or `cmake-ast roundtrip FILE`.
 
+To lay out a longer command, pass rows of raw spellings or typed arguments
+as `lines:`. Each row is indented two spaces. Use `blank_before: true` to
+separate a command from preceding statements.
+
+```ruby
+generated.append_command(:target_sources, "example", "PRIVATE",
+                         lines: [[CMake::AST::Argument.literal("src/main.cpp")]])
+```
+
 ## Initial scope
 
 The first parser is a dependency-free Ruby scanner, not a complete CMake grammar. It preserves whitespace, line/bracket comments, bracket/quoted/unquoted arguments and nested parentheses within commands. Control-flow commands are grouped into nested blocks with explicit branch nodes; legacy embedded quotes, full lexical validation, semantic graph analysis and CMake File API verification are follow-up work. Construction accepts raw argument spellings, not arbitrary escaped values. Offsets refer to original source bytes; constructed nodes have synthetic-document offsets. No evaluation of variables or generator expressions is attempted.

@@ -46,18 +46,29 @@ module CMake
       end
 
       # Raw argument spellings are explicitly syntax, not evaluated values.
-      def append_command(name, *raw_arguments)
-        spelling = "#{name}(#{raw_arguments.map { |arg| arg.is_a?(Argument) ? arg.to_source : arg }.join(' ')})"
-        parsed = Parser.new(spelling).parse
+      def append_command(name, *raw_arguments, lines: [], blank_before: false)
+        spellings = ->(arguments) { arguments.map { |arg| arg.is_a?(Argument) ? arg.to_source : arg } }
+        inline = spellings.call(raw_arguments)
+        rows = lines.map { |line| spellings.call(line) }
+        body = inline.join(" ")
+        rows.each { |row| body += "\n  #{row.join(' ')}" }
+        body += "\n" unless rows.empty?
+        parsed = Parser.new("#{name}(#{body})").parse
         if Structure.control_command?(name.to_s)
           raise ArgumentError, "use append_block for structured control flow"
         end
         unless parsed.length == 1 && parsed.first.is_a?(Command) &&
                parsed.first.name == name.to_s &&
-               parsed.first.arguments.map(&:raw) == raw_arguments.map { |arg| arg.is_a?(Argument) ? arg.to_source.b : arg.b }
+               parsed.first.arguments.map(&:raw) == (inline + rows.flatten(1)).map(&:b)
           raise ArgumentError, "expected a command and individual raw argument spellings"
         end
-        separator = nodes.empty? || to_source.end_with?("\n") ? [] : [Token.new(:space, "\n")]
+        separator = []
+        unless nodes.empty?
+          trailing = nodes.last.to_source
+          spacing = trailing.end_with?("\n") ? "" : "\n"
+          spacing += "\n" if blank_before && !trailing.end_with?("\n\n")
+          separator << Token.new(:space, spacing) unless spacing.empty?
+        end
         @nodes = (nodes + separator + parsed + [Token.new(:space, "\n")]).freeze
         parsed.first
       end
